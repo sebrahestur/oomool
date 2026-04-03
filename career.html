@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>경력 — GODONG</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .career-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      margin-top: 3rem;
+    }
+
+    .career-section-title {
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+    }
+
+    /* 타임라인 */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 1.5rem;
+      padding-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 79px;
+      top: 6px;
+      bottom: 0;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .timeline-item:last-child::before { display: none; }
+
+    .timeline-year {
+      font-size: 0.58rem;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      padding-top: 0.15rem;
+      text-align: right;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 75px;
+      top: 5px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid var(--accent-dim);
+      background: var(--bg);
+    }
+
+    .timeline-content {}
+
+    .timeline-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-org {
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .timeline-desc {
+      font-size: 0.7rem;
+      line-height: 1.85;
+      color: var(--muted);
+      max-width: 100%;
+    }
+
+    /* 자격증 */
+    .cert-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .cert-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cert-item:first-child { border-top: 1px solid var(--border); }
+
+    .cert-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--text);
+    }
+
+    .cert-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.2rem;
+    }
+
+    .cert-status {
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .cert-status.done { color: var(--accent); }
+    .cert-status.pending { color: var(--muted); }
+    .cert-status.planned { color: var(--border); }
+
+    .cert-year {
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    /* 현재 준비 중 */
+    .current-goal {
+      margin-top: 3.5rem;
+      padding: 2rem;
+      border: 1px solid var(--accent-dim);
+      background: rgba(184,148,95,0.03);
+      grid-column: 1 / -1;
+    }
+
+    .current-goal .goal-label {
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .current-goal h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--text);
+      margin-bottom: 0.8rem;
+    }
+
+    .current-goal p {
+      font-size: 0.72rem;
+      line-height: 1.9;
+      max-width: 60ch;
+    }
+
+    @media (max-width: 700px) {
+      .career-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .current-goal { grid-column: 1; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo">Godong</a>
+    <ul class="nav-links">
+      <li><a href="about.html">소개</a></li>
+      <li><a href="gallery.html">갤러리</a></li>
+      <li><a href="writing.html">단상</a></li>
+      <li><a href="guestbook.html">방명록</a></li>
+    </ul>
+  </nav>
+
+  <div class="page">
+    <span class="label fade-up delay-1">04 — Career</span>
+
+    <div class="career-grid">
+      <!-- 경력 타임라인 -->
+      <div class="fade-up delay-2">
+        <p class="career-section-title">경력</p>
+        <div class="timeline">
+
+          <div class="timeline-item">
+            <span class="timeline-year">현재</span>
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <p class="timeline-title">소방공무원 수험 준비</p>
+              <p class="timeline-org">소방청 채용 대비</p>
+              <p class="timeline-desc">
+                소방 공채 시험 준비 중. 관련 자격증 및 체력 훈련 병행.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-year">~2024</span>
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <p class="timeline-title">특수전 복무</p>
+              <p class="timeline-org">대한민국 육군 특전사</p>
+              <p class="timeline-desc">
+                특수작전 훈련 및 임무 수행. HALO/HAHO 낙하 자격 취득.
+                극한 환경 생존 및 팀 작전 경험.
+              </p>
+            </div>
+          </div>
+
+          <!-- 경력 항목 추가는 이 형식으로 복사하면 됩니다 -->
+
+        </div>
+      </div>
+
+      <!-- 자격증 -->
+      <div class="fade-up delay-3">
+        <p class="career-section-title">자격증 & 기술</p>
+        <div class="cert-list">
+
+          <div class="cert-item">
+            <span class="cert-name">HALO / HAHO</span>
+            <div class="cert-right">
+              <span class="cert-status done">취득</span>
+              <span class="cert-year">군 자격</span>
+            </div>
+          </div>
+
+          <div class="cert-item">
+            <span class="cert-name">민간 스카이다이빙</span>
+            <div class="cert-right">
+              <span class="cert-status pending">준비 중</span>
+              <span class="cert-year">2025~</span>
+            </div>
+          </div>
+
+          <div class="cert-item">
+            <span class="cert-name">응급구조사 2급</span>
+            <div class="cert-right">
+              <span class="cert-status planned">계획</span>
+              <span class="cert-year">목표</span>
+            </div>
+          </div>
+
+          <div class="cert-item">
+            <span class="cert-name">수상구조사</span>
+            <div class="cert-right">
+              <span class="cert-status planned">계획</span>
+              <span class="cert-year">목표</span>
+            </div>
+          </div>
+
+          <div class="cert-item">
+            <span class="cert-name">IRATA</span>
+            <div class="cert-right">
+              <span class="cert-status planned">계획</span>
+              <span class="cert-year">장기</span>
+            </div>
+          </div>
+
+          <!-- 자격증 추가는 이 형식으로 복사하세요 -->
+          <!-- cert-status 클래스: done / pending / planned -->
+
+        </div>
+      </div>
+
+      <!-- 현재 목표 -->
+      <div class="current-goal fade-up delay-4">
+        <span class="goal-label">▸ 현재 목표</span>
+        <h3>소방공무원 임용 → 극한환경 구조 전문화</h3>
+        <p>
+          소방 공채를 기반으로 관련 자격증을 단계적으로 쌓아가며,
+          장기적으로 극지 또는 고산 환경에서의 구조 임무를 목표로 한다.
+          자연 다큐멘터리 현장 작업은 그 이후의 부가적 방향.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2026 GODONG — All rights reserved</footer>
+</body>
+</html>

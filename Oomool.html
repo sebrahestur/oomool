@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GODONG</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { overflow-x: hidden; }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 2.5rem 5rem;
+      position: relative;
+    }
+
+    /* 배경 그라데이션 텍스처 */
+    .hero::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 30%, rgba(184,148,95,0.04) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(196,80,58,0.03) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-coords {
+      font-size: 0.58rem;
+      letter-spacing: 0.25em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.1s;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(5rem, 18vw, 14rem);
+      font-weight: 300;
+      line-height: 0.88;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.2s;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      margin-top: 2.5rem;
+      font-size: 0.62rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.45s;
+    }
+
+    /* 메뉴 */
+    .menu {
+      position: fixed;
+      right: 2.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.7s;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.25s;
+      text-align: right;
+      flex-direction: row-reverse;
+    }
+
+    .menu-item:hover { color: var(--text); }
+    .menu-item:hover .menu-dot { background: var(--accent); }
+
+    .menu-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: background 0.25s;
+      flex-shrink: 0;
+    }
+
+    .menu-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+    }
+
+    .menu-num {
+      font-size: 0.5rem;
+      letter-spacing: 0.1em;
+      color: var(--accent-dim);
+    }
+
+    /* 스크롤 힌트 */
+    .scroll-hint {
+      position: fixed;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1s;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--accent-dim), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    .scroll-text {
+      font-size: 0.5rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      writing-mode: vertical-rl;
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 0 1.5rem 4rem; }
+      .menu {
+        position: static;
+        transform: none;
+        margin-top: 3rem;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 1.2rem;
+        opacity: 1;
+        animation: none;
+      }
+      .menu-item { flex-direction: row; }
+      .scroll-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <span class="hero-coords">37°16′N  127°01′E</span>
+
+    <h1 class="hero-title">GO<em>D</em>ONG</h1>
+
+    <p class="hero-sub">구조 · 기록 · 탐험 &nbsp;—&nbsp; 현재진행형</p>
+
+    <nav class="menu">
+      <a href="about.html" class="menu-item">
+        <span class="menu-num">01</span>
+        <span class="menu-label">소개</span>
+        <span class="menu-dot"></span>
+      </a>
+      <a href="gallery.html" class="menu-item">
+        <span class="menu-num">02</span>
+        <span class="menu-label">갤러리</span>
+        <span class="menu-dot"></span>
+      </a>
+      <a href="writing.html" class="menu-item">
+        <span class="menu-num">03</span>
+        <span class="menu-label">단상</span>
+        <span class="menu-dot"></span>
+      </a>
+      <a href="career.html" class="menu-item">
+        <span class="menu-num">04</span>
+        <span class="menu-label">경력</span>
+        <span class="menu-dot"></span>
+      </a>
+      <a href="guestbook.html" class="menu-item">
+        <span class="menu-num">05</span>
+        <span class="menu-label">방명록</span>
+        <span class="menu-dot"></span>
+      </a>
+    </nav>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">scroll</span>
+  </div>
+
+  <footer>© 2026 GODONG — All rights reserved</footer>
+</body>
+</html>

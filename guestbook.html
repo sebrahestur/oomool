@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>방명록 — GODONG</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .guestbook-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 6rem;
+      margin-top: 3rem;
+    }
+
+    .guestbook-intro h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .guestbook-intro p {
+      margin-bottom: 1rem;
+    }
+
+    /* 폼 */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      font-size: 0.58rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .form-input,
+    .form-textarea {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 300;
+      padding: 0.9rem 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+      resize: none;
+      width: 100%;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--accent-dim);
+    }
+
+    .form-textarea {
+      min-height: 130px;
+      line-height: 1.8;
+    }
+
+    .form-submit {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--accent);
+      border: none;
+      padding: 0.9rem 2rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .form-submit:hover {
+      background: var(--text);
+    }
+
+    /* 방명록 엔트리 */
+    .entries {
+      margin-top: 0;
+    }
+
+    .entry {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .entry-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--text);
+    }
+
+    .entry-date {
+      font-size: 0.55rem;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+    }
+
+    .entry-message {
+      font-size: 0.75rem;
+      line-height: 1.9;
+      color: var(--muted);
+      max-width: 55ch;
+    }
+
+    /* 설정 안내 박스 */
+    .setup-notice {
+      padding: 1.5rem;
+      border: 1px solid var(--accent-dim);
+      background: rgba(184,148,95,0.04);
+      margin-bottom: 2.5rem;
+    }
+
+    .setup-notice p {
+      font-size: 0.65rem;
+      line-height: 1.9;
+      max-width: 100%;
+    }
+
+    .setup-notice code {
+      color: var(--accent);
+    }
+
+    .setup-notice a {
+      color: var(--accent);
+    }
+
+    @media (max-width: 750px) {
+      .guestbook-layout {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo">Godong</a>
+    <ul class="nav-links">
+      <li><a href="about.html">소개</a></li>
+      <li><a href="gallery.html">갤러리</a></li>
+      <li><a href="writing.html">단상</a></li>
+      <li><a href="career.html">경력</a></li>
+    </ul>
+  </nav>
+
+  <div class="page">
+    <span class="label fade-up delay-1">05 — Guestbook</span>
+
+    <div class="guestbook-layout">
+      <!-- 왼쪽: 소개 + 폼 -->
+      <div class="fade-up delay-2">
+        <div class="guestbook-intro">
+          <h2>방명록</h2>
+          <p>왔다 가는 흔적을 남겨주세요.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- ★ 설정 안내 ★ -->
+        <div class="setup-notice">
+          <span class="label" style="margin-bottom:0.7rem;">방명록 설정 방법</span>
+          <p>
+            1. <a href="https://formspree.io" target="_blank">formspree.io</a>에서 무료 계정 만들기<br>
+            2. 새 폼 생성 후 받은 폼 ID 복사 (예: <code>xpzgkrqw</code>)<br>
+            3. 아래 폼의 <code>action="..."</code>에서 <code>YOUR_FORM_ID</code>를 교체<br>
+            4. 이후 제출된 방명록은 이메일로 받아볼 수 있어요
+          </p>
+        </div>
+
+        <!-- Formspree 폼 — YOUR_FORM_ID 부분을 바꿔주세요 -->
+        <form
+          action="https://formspree.io/f/YOUR_FORM_ID"
+          method="POST"
+          id="guestbook-form"
+        >
+          <div class="form-group">
+            <label class="form-label" for="gb-name">이름 (닉네임 가능)</label>
+            <input class="form-input" type="text" id="gb-name" name="name" required placeholder="홍길동">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="gb-message">메시지</label>
+            <textarea class="form-textarea" id="gb-message" name="message" required placeholder="방문 흔적을 남겨주세요."></textarea>
+          </div>
+          <button class="form-submit" type="submit">남기기 →</button>
+        </form>
+
+        <p id="form-thanks" style="display:none; margin-top:1rem; font-size:0.7rem; color:var(--accent);">
+          남겨주셔서 감사합니다.
+        </p>
+      </div>
+
+      <!-- 오른쪽: 방명록 엔트리들 -->
+      <div class="entries fade-up delay-3">
+
+        <!-- 방명록 예시 엔트리 — 직접 추가하거나 나중에 JS로 관리 가능 -->
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-name">첫 번째 방문자</span>
+            <span class="entry-date">2026.04.03</span>
+          </div>
+          <p class="entry-message">
+            방명록 예시입니다. 실제 방문자들이 남긴 글로 교체하거나,
+            Formspree 응답을 여기에 수동으로 추가하면 됩니다.
+          </p>
+        </div>
+
+        <!-- 이 형식으로 계속 추가하면 됩니다 -->
+
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2026 GODONG — All rights reserved</footer>
+
+  <script>
+    const form = document.getElementById('guestbook-form');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        form.style.display = 'none';
+        document.getElementById('form-thanks').style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

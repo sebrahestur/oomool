@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>단상 — GODONG</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .writing-layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 6rem;
+      margin-top: 3rem;
+    }
+
+    /* 왼쪽 사이드바 */
+    .writing-sidebar {
+      position: sticky;
+      top: 6rem;
+      height: fit-content;
+    }
+
+    .writing-sidebar h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin-bottom: 2rem;
+    }
+
+    .archive-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .archive-item button {
+      background: none;
+      border: none;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0.5rem 0;
+      text-align: left;
+      transition: color 0.2s;
+      width: 100%;
+      border-bottom: 1px solid transparent;
+    }
+
+    .archive-item button:hover,
+    .archive-item button.active {
+      color: var(--text);
+      border-bottom-color: var(--accent-dim);
+    }
+
+    /* 오른쪽 글 목록 */
+    .post-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .post-item {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 0;
+      transition: background 0.2s;
+    }
+
+    .post-item:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-meta {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .post-date {
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .post-tag {
+      font-size: 0.55rem;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .post-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--text);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 0.8rem;
+      transition: color 0.2s;
+      letter-spacing: -0.01em;
+    }
+
+    .post-title:hover { color: var(--accent); }
+
+    .post-excerpt {
+      font-size: 0.75rem;
+      line-height: 1.9;
+      color: var(--muted);
+      max-width: 55ch;
+    }
+
+    .post-read-more {
+      display: inline-block;
+      margin-top: 1.2rem;
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      transition: letter-spacing 0.2s;
+    }
+
+    .post-read-more:hover { letter-spacing: 0.3em; }
+
+    /* 빈 상태 */
+    .post-empty {
+      border-top: 1px solid var(--border);
+      padding: 4rem 0;
+      color: var(--muted);
+      font-size: 0.7rem;
+    }
+
+    /* 새 글 작성 안내 */
+    .writing-guide {
+      margin-top: 2.5rem;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .writing-guide p {
+      font-size: 0.62rem;
+      line-height: 1.9;
+      max-width: 100%;
+    }
+
+    .writing-guide code {
+      color: var(--accent);
+    }
+
+    @media (max-width: 750px) {
+      .writing-layout {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .writing-sidebar {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo">Godong</a>
+    <ul class="nav-links">
+      <li><a href="about.html">소개</a></li>
+      <li><a href="gallery.html">갤러리</a></li>
+      <li><a href="career.html">경력</a></li>
+      <li><a href="guestbook.html">방명록</a></li>
+    </ul>
+  </nav>
+
+  <div class="page">
+    <span class="label fade-up delay-1">03 — Writing</span>
+
+    <div class="writing-layout">
+      <aside class="writing-sidebar fade-up delay-2">
+        <h2>단상</h2>
+        <p style="margin-bottom:2rem; font-size:0.68rem;">
+          생각의 조각들. 완결되지 않아도 괜찮다.
+        </p>
+        <ul class="archive-list">
+          <li class="archive-item"><button class="active">전체</button></li>
+          <li class="archive-item"><button>2026</button></li>
+          <li class="archive-item"><button>2025</button></li>
+          <li class="archive-item"><button>훈련</button></li>
+          <li class="archive-item"><button>자연</button></li>
+          <li class="archive-item"><button>지정학</button></li>
+        </ul>
+      </aside>
+
+      <main class="fade-up delay-3">
+        <div class="post-list">
+
+          <!-- 글 예시 — 이 형식으로 계속 추가하면 됩니다 -->
+          <article class="post-item">
+            <div class="post-meta">
+              <span class="post-date">2026.04.03</span>
+              <span class="post-tag">훈련</span>
+            </div>
+            <a href="#" class="post-title">
+              이 글의 제목을 여기에 써주세요
+            </a>
+            <p class="post-excerpt">
+              글의 첫 문단이나 요약을 여기에 씁니다. 두세 문장 정도면 충분합니다.
+              독자가 읽고 싶어지게 만드는 한 줄이면 더 좋고요.
+            </p>
+            <a href="#" class="post-read-more">읽기 →</a>
+          </article>
+
+          <!-- 글이 없을 때 -->
+          <div class="post-empty">
+            <p style="max-width: 100%;">
+              아직 글이 없습니다. 첫 단상을 써보세요.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="writing-guide" style="margin-top:3rem;">
+          <span class="label" style="margin-bottom:0.8rem;">글 추가하는 방법</span>
+          <p>
+            1. <code>writing.html</code>에서 <code>&lt;!-- 글 예시 --&gt;</code> 아래 블록을 복사해서 새 글을 추가하세요.<br>
+            2. 글이 길면 별도 HTML 파일로 만들고 <code>href</code>를 연결하면 됩니다.<br>
+            3. 날짜, 태그, 제목, 본문 요약을 각각 수정하세요.
+          </p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <footer>© 2026 GODONG — All rights reserved</footer>
+</body>
+</html>
